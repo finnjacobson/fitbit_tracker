@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fitbit Dashboard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 2rem; color: #333; }
+        h1 { color: #00b0b9; }
+        .status { padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; }
+        .status.linked { background: #e8f5e9; }
+        .status.unlinked { background: #fff3e0; }
+        .btn { display: inline-block; padding: 0.6rem 1.2rem; background: #00b0b9; color: #fff; text-decoration: none; border-radius: 4px; }
+        .btn:hover { background: #009aa1; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { padding: 0.5rem 0.75rem; text-align: right; border-bottom: 1px solid #e0e0e0; }
+        th { background: #f5f5f5; text-align: right; }
+        th:first-child, td:first-child { text-align: left; }
+        .admin-link { margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Fitbit Health Dashboard</h1>
+
+    {% if employee and employee.is_fitbit_linked %}
+        <div class="status linked">
+            Fitbit connected as <strong>{{ employee.fitbit_user_id }}</strong>
+            {% if employee.last_sync_at %}
+                &mdash; Last synced: {{ employee.last_sync_at|date:"M d, Y H:i" }}
+            {% endif %}
+        </div>
+
+        {% if metrics %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Steps</th>
+                    <th>Distance (km)</th>
+                    <th>Calories</th>
+                    <th>Active Min</th>
+                    <th>Sleep (min)</th>
+                    <th>Sleep Eff %</th>
+                    <th>Resting HR</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in metrics %}
+                <tr>
+                    <td>{{ m.date|date:"M d, Y" }}</td>
+                    <td>{{ m.steps|default:"0" }}</td>
+                    <td>{{ m.distance_km }}</td>
+                    <td>{{ m.calories_burned }}</td>
+                    <td>{{ m.total_active_minutes }}</td>
+                    <td>{{ m.sleep_duration_minutes }}</td>
+                    <td>{{ m.sleep_efficiency }}%</td>
+                    <td>{{ m.resting_heart_rate|default:"--" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No metrics synced yet. Data will appear after the next sync cycle.</p>
+        {% endif %}
+
+    {% else %}
+        <div class="status unlinked">
+            Your Fitbit account is not connected yet.
+        </div>
+        <a href="{% url 'fitbit_tracker:fitbit_connect' %}" class="btn">Connect Fitbit</a>
+    {% endif %}
+
+    <p class="admin-link"><a href="/admin/">Admin Panel</a></p>
+</body>
+</html>
