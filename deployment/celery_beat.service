@@ -1,17 +1,17 @@
 [Unit]
-Description=Fitbit Tracking Celery Beat Scheduler
+Description=Findjango Celery Beat Scheduler
 After=network.target redis.service
 
 [Service]
 Type=simple
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/home/ubuntu/fitbit_tracking
-Environment="DJANGO_SETTINGS_MODULE=fitbit_tracking.settings"
-ExecStart=/home/ubuntu/fitbit_tracking/venv/bin/celery \
-    -A fitbit_tracking beat \
+WorkingDirectory=/home/ubuntu/findjango
+Environment="DJANGO_SETTINGS_MODULE=findjango.settings"
+ExecStart=/home/ubuntu/findjango/venv/bin/celery \
+    -A findjango beat \
     --loglevel=info \
-    --schedule=/home/ubuntu/fitbit_tracking/celerybeat-schedule
+    --schedule=/home/ubuntu/findjango/celerybeat-schedule
 Restart=always
 RestartSec=10
 
