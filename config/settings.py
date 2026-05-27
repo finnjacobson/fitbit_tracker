@@ -18,7 +18,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'fitbit_tracker',
-    'training',
 ]
 
 MIDDLEWARE = [
@@ -31,7 +30,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'findjango.urls'
+ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
     {
@@ -48,7 +47,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'findjango.wsgi.application'
+WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database — SQLite for local dev, MySQL for production
 DB_ENGINE = env('DB_ENGINE', default='django.db.backends.sqlite3')
@@ -131,7 +130,7 @@ LOGGING = {
         },
         'file': {
             'class': 'logging.FileHandler',
-            'filename': BASE_DIR / 'findjango.log',
+            'filename': BASE_DIR / 'fitbit_tracking.log',
             'formatter': 'verbose',
         },
     },

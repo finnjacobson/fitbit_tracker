@@ -1,16 +1,16 @@
 [Unit]
-Description=Findjango Gunicorn Server
+Description=Fitbit Tracking Gunicorn Server
 After=network.target
 
 [Service]
 Type=notify
 User=ubuntu
 Group=ubuntu
-WorkingDirectory=/home/ubuntu/findjango
-Environment="DJANGO_SETTINGS_MODULE=findjango.settings"
-ExecStart=/home/ubuntu/findjango/venv/bin/gunicorn \
-    findjango.wsgi \
-    -c /home/ubuntu/findjango/deployment/gunicorn.conf.py
+WorkingDirectory=/home/ubuntu/fitbit_tracking
+Environment="DJANGO_SETTINGS_MODULE=config.settings"
+ExecStart=/home/ubuntu/fitbit_tracking/venv/bin/gunicorn \
+    config.wsgi \
+    -c /home/ubuntu/fitbit_tracking/deployment/gunicorn.conf.py
 Restart=always
 RestartSec=10
 
